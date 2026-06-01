@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Авторизация | МуррБлог</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fff9fb 0%, #fff0f5 100%);
+            font-family: system-ui, 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+            color: #2d2d2d;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        /* карточка регистрации — общий стиль для всех блоков */
+        h2, hr, form, p[style="color: red;"], body > p:last-of-type {
+            background-color: #ffffff;
+            border: 1px solid #fbe2ec;
+            max-width: 480px;
+            width: calc(100% - 48px);
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 1.9rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            background: linear-gradient(135deg, #f5a0c0, #f06a9e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            padding: 42px 36px 8px 36px;
+            border-radius: 40px 40px 0 0;
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        hr {
+            height: 2px;
+            background: linear-gradient(90deg, #ffe0e9, #f8cedc, #ffe0e9);
+            border: none;
+            margin: 0 auto;
+            border-radius: 2px;
+            width: calc(100% - 72px);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            padding: 0 36px;
+            margin: 0;
+            border-top: none;
+            border-bottom: none;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 18px;
+            font-size: 1rem;
+            font-family: inherit;
+            border: 1.5px solid #f3cedb;
+            border-radius: 34px;
+            background-color: #fefafc;
+            transition: all 0.2s ease;
+            color: #2d2d2d;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #f0a0bf;
+            box-shadow: 0 0 0 3px rgba(240, 160, 191, 0.15);
+            background-color: #ffffff;
+        }
+
+        input::placeholder {
+            color: #cfb2c0;
+            font-weight: 400;
+        }
+
+        /* сохраняем br визуально скрытыми, но они остаются в коде */
+        form br {
+            display: none;
+        }
+
+        /* отступ между полями */
+        input[name="username"] {
+            margin-bottom: 24px;
+        }
+
+        button {
+            width: 100%;
+            background: linear-gradient(105deg, #f8cedc, #fce2ec);
+            border: none;
+            padding: 14px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: inherit;
+            color: #bb5e84;
+            border-radius: 44px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 28px 0 20px 0;
+        }
+
+        button:hover {
+            background: linear-gradient(105deg, #f5bacd, #ffd4e2);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(243, 150, 170, 0.25);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* иконка на кнопку через псевдоэлемент */
+        button::before {
+            content: "";
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e382aa' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M20 12L4 12M12 4L12 20'/%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3C/svg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        /* сообщение об ошибке */
+        p[style="color: red;"] {
+            background-color: #fff2f0;
+            border-left: 4px solid #e9a0b5;
+            padding: 12px 16px;
+            border-radius: 20px;
+            margin: 16px auto;
+            font-size: 0.85rem;
+            color: #c55a7a;
+            border-top: 1px solid #fbe2ec;
+            border-right: 1px solid #fbe2ec;
+            border-bottom: 1px solid #fbe2ec;
+            text-align: center;
+        }
+
+        /* последний параграф со ссылкой */
+        body > p:last-of-type {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #aa7a90;
+            border-top: 1px solid #ffe2ec;
+            padding: 24px 36px 42px;
+            border-radius: 0 0 40px 40px;
+            margin-top: 0;
+        }
+
+        a {
+            color: #e07a9e;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        a:hover {
+            color: #c95f84;
+            text-decoration: underline;
+        }
+
+        /* иконка для ссылки */
+        a::after {
+            content: "";
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e07a9e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18L15 12L9 6'/%3E%3C/svg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        /* адаптив */
+        @media (max-width: 520px) {
+            h2 {
+                font-size: 1.6rem;
+                padding-top: 32px;
+            }
+            form {
+                padding: 0 24px;
+            }
+            hr {
+                width: calc(100% - 60px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <h2>Авторизация</h2>
+    <hr>
+    <form action="/login" method="post">
+        <input type="text" name="username" placeholder="Username">
+
+        <br><br><br>
+
+        <input type="password" name="password" placeholder="Пароль">
+
+        <br><br><br>
+
+        <button> Вход </button>
+    </form>
+
+    <p style="color: red;">
+        <%= error %>
+    </p>
+
+    <p>
+        Ещё нет аккаунта ? <a href="/registration">Зарегестрироваться</a>
+    </p>
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>МуррБлог | Добавление статьи</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #fff9fb 0%, #fff0f5 100%);
+      font-family: system-ui, 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+      color: #2d2d2d;
+      line-height: 1.4;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ========== ХЕДЕР / МЕНЮ ========== */
+    .site-header {
+      background-color: #ffffff;
+      box-shadow: 0 2px 12px rgba(255, 182, 193, 0.12);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(2px);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      color: #f7a1c4;
+      transition: transform 0.2s ease;
+    }
+
+    .logo-icon:hover {
+      transform: scale(1.02);
+    }
+
+    .logo-text {
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      background: linear-gradient(135deg, #f5a0c0, #f06a9e);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .logo-text:hover {
+      opacity: 0.85;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      color: #4a3b3f;
+      background-color: #fef2f5;
+      text-decoration: none;
+    }
+
+    .nav-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: #e48aaa;
+      stroke-width: 1.7;
+      fill: none;
+    }
+
+    .nav-btn-logout {
+      background-color: #fff0f3;
+    }
+
+    .nav-btn-logout:hover {
+      background-color: #ffe2ea;
+    }
+
+    .nav-btn:hover {
+      background-color: #ffe6ef;
+      transform: translateY(-1px);
+    }
+
+    /* ===== ОСНОВНОЙ КОНТЕНТ (форма добавления статьи) ===== */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+    }
+
+    /* карточка формы */
+    form {
+      background-color: #ffffff;
+      border-radius: 40px;
+      box-shadow: 0 20px 40px rgba(245, 150, 170, 0.12);
+      max-width: 620px;
+      width: 100%;
+      padding: 42px 36px 36px;
+      border: 1px solid #fbe2ec;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    form:hover {
+      box-shadow: 0 28px 48px rgba(243, 150, 180, 0.18);
+    }
+
+    /* заголовок формы */
+    form::before {
+      content: "Новая статья";
+      display: block;
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      background: linear-gradient(135deg, #f5a0c0, #f06a9e);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    /* кошачья иконка */
+    form::after {
+      content: "";
+      display: block;
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 24px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M12 4C8.5 4 5.5 6.5 4.5 9.5C3.5 12.5 4 16 6 18.5C8 21 10.5 22 12 22C13.5 22 16 21 18 18.5C20 16 20.5 12.5 19.5 9.5C18.5 6.5 15.5 4 12 4Z' stroke='%23f7a1c4' stroke-width='1.5' fill='%23FFF0F3'/%3E%3Ccircle cx='9' cy='11' r='1.2' fill='%23E88AAE'/%3E%3Ccircle cx='15' cy='11' r='1.2' fill='%23E88AAE'/%3E%3Cpath d='M10 15C10.5 16 13.5 16 14 15' stroke='%23f7a1c4' stroke-width='1.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+      background-size: contain;
+      background-repeat: no-repeat;
+    }
+
+    /* стили инпутов */
+    input, textarea {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 1rem;
+      font-family: inherit;
+      border: 1.5px solid #f3cedb;
+      border-radius: 34px;
+      background-color: #fefafc;
+      transition: all 0.2s ease;
+      color: #2d2d2d;
+      outline: none;
+      margin-bottom: 20px;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #f0a0bf;
+      box-shadow: 0 0 0 3px rgba(240, 160, 191, 0.15);
+      background-color: #ffffff;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #cfb2c0;
+      font-weight: 400;
+    }
+
+    textarea {
+      border-radius: 28px;
+      min-height: 160px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    /* кнопка */
+    button {
+      width: 100%;
+      background: linear-gradient(105deg, #f8cedc, #fce2ec);
+      border: none;
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: inherit;
+      color: #bb5e84;
+      border-radius: 44px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+      margin-bottom: 8px;
+    }
+
+    button:hover {
+      background: linear-gradient(105deg, #f5bacd, #ffd4e2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(243, 150, 170, 0.25);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    /* сообщение об ошибке */
+    .errors {
+      background-color: #fff2f0;
+      border-left: 4px solid #e9a0b5;
+      padding: 12px 16px;
+      border-radius: 20px;
+      margin: 20px auto 0;
+      max-width: 620px;
+      width: 100%;
+      font-size: 0.85rem;
+      color: #c55a7a;
+      text-align: center;
+    }
+
+    /* сообщение об успехе */
+    .message {
+      background-color: #eef3ec;
+      border-left: 4px solid #9bb88b;
+      padding: 12px 16px;
+      border-radius: 20px;
+      margin: 16px auto 0;
+      max-width: 620px;
+      width: 100%;
+      font-size: 0.85rem;
+      color: #6d8f5e;
+      text-align: center;
+    }
+
+    /* футер */
+    .site-footer {
+      background-color: #fef7f9;
+      border-top: 1px solid #ffe2ec;
+      padding: 32px 0;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #b8839b;
+      margin-top: auto;
+    }
+
+    /* адаптив */
+    @media (max-width: 780px) {
+      .navbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .container {
+        padding: 0 20px;
+      }
+      form {
+        padding: 32px 24px 36px;
+      }
+      form::before {
+        font-size: 1.6rem;
+      }
+      form::after {
+        width: 48px;
+        height: 48px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-btn {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <div class="navbar">
+      <div class="logo-area">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 4C8.5 4 5.5 6.5 4.5 9.5C3.5 12.5 4 16 6 18.5C8 21 10.5 22 12 22C13.5 22 16 21 18 18.5C20 16 20.5 12.5 19.5 9.5C18.5 6.5 15.5 4 12 4Z" stroke="currentColor" stroke-width="1.5" fill="#FFF0F3"/>
+          <circle cx="9" cy="11" r="1.2" fill="#E88AAE" stroke="none"/>
+          <circle cx="15" cy="11" r="1.2" fill="#E88AAE" stroke="none"/>
+          <path d="M10 15C10.5 16 13.5 16 14 15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+          <path d="M12 20.5L12 22" stroke="#f09bbb" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+        <a href="/" class="logo-text">МуррБлог</a>
+      </div>
+
+      <div class="nav-links">
+        <!-- Кнопка профиль -->
+        <a href="/profile" class="nav-btn" id="profileBtn">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M5 20V19C5 15.5 8 13 12 13C16 13 19 15.5 19 19V20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          Профиль 
+        </a>
+        <!-- Кнопка выйти -->
+        <a href="/logout" class="nav-btn nav-btn-logout" id="logoutBtn">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 12H20M20 12L17 9M20 12L17 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10 18H5C3.5 18 3 17.5 3 16V8C3 6.5 3.5 6 5 6H10" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+          Выйти
+        </a>
+        <a href="/add-post" class="nav-btn nav-btn-logout" id="logoutBtn">
+          Статьи
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+
+<main>
+    <form action="/add-post" method="post">
+        <input name="title" type="text" value="" placeholder="Название статьи">
+
+        <input name="description" type="text" value="" placeholder="Описание статьи">
+        <input name="img" type="text" value="" placeholder="Ссылка на изображение">
+        <textarea name="text" placeholder="Текст статьи"></textarea>
+        <button type="submit">Сохранить пост</button>
+    </form>
+    <div class="errors" style="color: red;">
+        <%= error %>
+    </div>
+
+    <div class="message" style="color: #9bb88b;">
+        <%= message %>
+    </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>МуррБлог — место, где котики вдохновляют каждого. Пушистое сообщество.</p>
+    <p style="margin-top: 12px;">2025 МуррБлог | лапки, нежность и розовый минимализм</p>
+  </div>
+</footer>
+
+</body>
+</html>
